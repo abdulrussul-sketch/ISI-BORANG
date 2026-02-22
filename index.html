@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Penjana Surat Pintar</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>📄 Penjana Surat Rasmi</h1>
+    <p>Isi borang di bawah untuk menjana surat anda secara automatik.</p>
+    
+    <div class="card">
+        <h3>Maklumat Pengirim</h3>
+        <input type="text" id="nama" placeholder="Nama Penuh Anda">
+        <textarea id="alamat" placeholder="Alamat Penuh Anda"></textarea>
+        
+        <h3>Maklumat Penerima</h3>
+        <input type="text" id="penerima" placeholder="Nama/Jawatan Penerima (cth: Pengurus Besar)">
+        <textarea id="alamatPenerima" placeholder="Alamat Penerima"></textarea>
+        
+        <h3>Kandungan Surat</h3>
+        <input type="text" id="tajuk" placeholder="Tajuk Surat (cth: RAYUAN PERMOHONAN KERJA)">
+        <textarea id="isi" rows="6" placeholder="Tuliskan isi kandungan surat anda di sini..."></textarea>
+        
+        <button onclick="janaSurat()" class="btn-primary">Jana Surat</button>
+        <button onclick="cetakSurat()" id="btnCetak" style="display:none;" class="btn-secondary">Simpan PDF / Cetak</button>
+    </div>
+
+    <div id="kertasSurat" class="letter-paper" style="display:none;">
+        <div id="outputAlamat"></div>
+        <hr>
+        <div id="outputPenerima"></div>
+        <p id="outputTarikh" class="tarikh"></p>
+        <p>Tuan/Puan,</p>
+        <p id="outputTajuk" class="tajuk-surat"></p>
+        <div id="outputIsi"></div>
+        <br>
+        <p>Sekian, terima kasih.</p>
+        <br>
+        <p>Yang benar,</p>
+        <br><br>
+        <p>............................</p>
+        <p id="outputNama" style="font-weight: bold;"></p>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
