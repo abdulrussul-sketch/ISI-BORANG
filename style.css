@@ -1,0 +1,101 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f2f5;
+    color: #333;
+    padding: 20px;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    margin-bottom: 30px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+
+button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.btn-primary { background-color: #007bff; color: white; }
+.btn-secondary { background-color: #28a745; color: white; margin-left: 10px; }
+
+/* Gaya Kertas Surat */
+.letter-paper {
+    background: white;
+    padding: 60px;
+    border: 1px solid #ccc;
+    min-height: 500px;
+    line-height: 1.6;
+    color: black;
+}
+
+.tajuk-surat {
+    font-weight: bold;
+    text-decoration: underline;
+    text-transform: uppercase;
+}
+
+.tarikh { text-align: left; margin-bottom: 20px; }
+
+/* Sembunyikan borang masa nak cetak */
+@media print {
+    .card, h1, p, .btn-primary, .btn-secondary { display: none; }
+    body { background: white; padding: 0; }
+    .letter-paper { border: none; padding: 0; }
+}
+3. Fail: script.js
+Fail ini yang buatkan "keajaiban" di mana data borang masuk ke dalam surat.
+
+JavaScript
+function janaSurat() {
+    // Ambil input
+    const nama = document.getElementById('nama').value;
+    const alamat = document.getElementById('alamat').value;
+    const penerima = document.getElementById('penerima').value;
+    const alamatPenerima = document.getElementById('alamatPenerima').value;
+    const tajuk = document.getElementById('tajuk').value;
+    const isi = document.getElementById('isi').value;
+    
+    // Dapatkan tarikh hari ini
+    const hariIni = new Date();
+    const tarikhDiformat = hariIni.getDate() + ' ' + hariIni.toLocaleString('ms-MY', { month: 'LONG' }) + ' ' + hariIni.getFullYear();
+
+    // Masukkan ke dalam HTML
+    document.getElementById('outputNama').innerText = nama;
+    document.getElementById('outputAlamat').innerText = alamat;
+    document.getElementById('outputPenerima').innerText = penerima + "\n" + alamatPenerima;
+    document.getElementById('outputTarikh').innerText = "Tarikh: " + tarikhDiformat;
+    document.getElementById('outputTajuk').innerText = tajuk;
+    document.getElementById('outputIsi').innerText = isi;
+
+    // Tampilkan surat & butang cetak
+    document.getElementById('kertasSurat').style.display = 'block';
+    document.getElementById('btnCetak').style.display = 'inline-block';
+    
+    // Skrol ke bawah secara automatik
+    window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+}
+
+function cetakSurat() {
+    window.print();
+}
