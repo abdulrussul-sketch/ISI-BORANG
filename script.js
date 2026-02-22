@@ -1,5 +1,5 @@
 function janaSurat() {
-    // Ambil input
+    // 1. Ambil data daripada borang input
     const nama = document.getElementById('nama').value;
     const alamat = document.getElementById('alamat').value;
     const penerima = document.getElementById('penerima').value;
@@ -7,11 +7,13 @@ function janaSurat() {
     const tajuk = document.getElementById('tajuk').value;
     const isi = document.getElementById('isi').value;
     
-    // Dapatkan tarikh hari ini
+    // 2. Dapatkan tarikh hari ini dengan format Malaysia yang betul
+    // PENTING: Guna 'long' (huruf kecil), bukan 'LONG'
     const hariIni = new Date();
-    const tarikhDiformat = hariIni.getDate() + ' ' + hariIni.toLocaleString('ms-MY', { month: 'LONG' }) + ' ' + hariIni.getFullYear();
+    const pilihan = { day: 'numeric', month: 'long', year: 'numeric' };
+    const tarikhDiformat = hariIni.toLocaleDateString('ms-MY', pilihan);
 
-    // Masukkan ke dalam HTML
+    // 3. Masukkan data ke dalam bahagian paparan surat
     document.getElementById('outputNama').innerText = nama;
     document.getElementById('outputAlamat').innerText = alamat;
     document.getElementById('outputPenerima').innerText = penerima + "\n" + alamatPenerima;
@@ -19,11 +21,11 @@ function janaSurat() {
     document.getElementById('outputTajuk').innerText = tajuk;
     document.getElementById('outputIsi').innerText = isi;
 
-    // Tampilkan surat & butang cetak
+    // 4. Paparkan kertas surat dan butang cetak
     document.getElementById('kertasSurat').style.display = 'block';
     document.getElementById('btnCetak').style.display = 'inline-block';
     
-    // Skrol ke bawah secara automatik
+    // 5. Skrol skrin ke bawah supaya nampak surat yang dijana
     window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
 }
 
